@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 95%;
+    --foreground: 207 22% 22%;
+
+    --card: 45 40% 97%;
+    --card-foreground: 207 22% 22%;
+
+    --popover: 45 40% 97%;
+    --popover-foreground: 207 22% 22%;
+
+    --primary: 164 60% 26%;
+    --primary-foreground: 40 33% 95%;
+
+    --secondary: 40 25% 90%;
+    --secondary-foreground: 207 22% 22%;
+
+    --muted: 40 20% 88%;
+    --muted-foreground: 207 15% 45%;
+
+    --accent: 38 90% 47%;
+    --accent-foreground: 207 22% 22%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 40 33% 95%;
+
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 38 90% 47%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 164 50% 20%;
+    --sidebar-foreground: 40 33% 92%;
+    --sidebar-primary: 38 90% 47%;
+    --sidebar-primary-foreground: 207 22% 22%;
+    --sidebar-accent: 164 45% 28%;
+    --sidebar-accent-foreground: 40 33% 92%;
+    --sidebar-border: 164 45% 25%;
+    --sidebar-ring: 38 90% 47%;
+  }
+
+  .high-contrast {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --primary: 0 0% 4%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 4%;
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 20%;
+    --accent: 51 100% 50%;
+    --accent-foreground: 0 0% 4%;
+    --border: 0 0% 70%;
+    --input: 0 0% 70%;
+    --ring: 51 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Fraunces', serif;
+  }
+
+  .font-sans {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace !important;
+  }
+
+  .card-soft {
+    background-color: #FDFAF4;
+    box-shadow: 
+      0 1px 2px rgba(44, 58, 71, 0.04),
+      0 4px 8px rgba(44, 58, 71, 0.06),
+      0 8px 16px rgba(44, 58, 71, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border-radius: 1.25rem;
+  }
+
+  .card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 2px 4px rgba(44, 58, 71, 0.06),
+      0 8px 16px rgba(44, 58, 71, 0.10),
+      0 16px 32px rgba(44, 58, 71, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .text-brand-teal { color: #1A6B5A; }
+  .text-brand-amber { color: #F0A500; }
+  .text-brand-slate { color: #2C3A47; }
+  .bg-brand-teal { background-color: #1A6B5A; }
+  .bg-brand-amber { background-color: #F0A500; }
+  .bg-brand-cream { background-color: #F5F0E8; }
+  .bg-card-soft { background-color: #FDFAF4; }
+
+  @keyframes badgeGlow {
+    0% { transform: scale(0.5); opacity: 0; box-shadow: 0 0 0 0 rgba(240, 165, 0, 0.7); }
+    50% { transform: scale(1.15); box-shadow: 0 0 20px 10px rgba(240, 165, 0, 0.3); }
+    100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(240, 165, 0, 0); }
+  }
+
+  .badge-glow {
+    animation: badgeGlow 0.6s ease-out;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-slide-up {
+    animation: fadeSlideUp 0.4s ease-out forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
